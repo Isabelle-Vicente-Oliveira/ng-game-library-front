@@ -1,0 +1,43 @@
+<section class="register">
+    <img class="register__img" src="imgs/logo.svg" alt="logo">
+    <form class="register__form" [formGroup]="registerForm" (ngSubmit)="register()">
+        <h1 class="register__title">Cadastrar</h1>
+        <p class="register__description">Junte-se à nossa comunidade! Preencha os campos abaixo para criar sua conta.
+        </p>
+        <div class="wrapper">
+            <label class="wrapper__label" for="name">Nome</label>
+            <input class="wrapper__input" id="name" type="text" placeholder="Digite o seu nome completo"
+                formControlName="name">
+            @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+            <p class="wrapper__warning">Nome inválido</p>
+            }
+
+        </div>
+
+        <div class="wrapper">
+            <label class="wrapper__label" for="email">Email</label>
+            <input class="wrapper__input" id="email" type="email" placeholder="Digite o seu email"
+                formControlName="email">
+            @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+            <p class="wrapper__warning">Endereço de e-mail inválido</p>
+            }
+        </div>
+
+        <div class="wrapper">
+            <label class="wrapper__label" for="password">Senha</label>
+            <input class="wrapper__input" id="password" type="password" placeholder="Digite sua senha"
+                formControlName="password">
+            @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+            <p class="wrapper__warning">Senha precisa tem no mínimo 6 caracteres</p>
+            }
+        </div>
+        <button class="register__button" type="submit" [disabled]="registerForm.invalid">
+            Salvar
+        </button>
+
+        <div class="register__link">
+            <p class="register__text">Já tenho uma conta? </p>
+            <a routerLink="/login" class="register__anchor">Ir para o login</a>
+        </div>
+    </form>
+</section>

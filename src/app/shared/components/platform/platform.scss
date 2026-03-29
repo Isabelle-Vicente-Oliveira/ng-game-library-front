@@ -1,0 +1,17 @@
+.platform {
+    border-width: 0.3rem;
+    border-style: solid;
+    width: max-content;
+    padding: 0.5rem;
+    border-radius: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__img {
+
+        max-height: 2.5rem;
+
+    }
+
+}

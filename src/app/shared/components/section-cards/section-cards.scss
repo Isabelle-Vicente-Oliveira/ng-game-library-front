@@ -1,0 +1,32 @@
+.section-cards {
+    width: 100%;
+    min-height: 30rem;
+    transition: all 0.3s ease;
+
+    &__empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--neutral-900);
+        border: 2px dashed var(--zinc-500);
+        border-radius: 1rem;
+        height: 30rem;
+
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
+        justify-items: stretch;
+    }
+
+    &__message {
+        display: none;
+        color: var(--zinc-500);
+        font-size: 1.2rem;
+
+        .section-cards--empty & {
+            display: block;
+        }
+    }
+}

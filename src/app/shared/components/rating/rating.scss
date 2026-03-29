@@ -1,0 +1,22 @@
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    &__star {
+        font-size: 1.5rem;
+        position: relative;
+        color: #ccc;
+        background: linear-gradient(90deg, #ffca28 var(--fill), #ccc var(--fill));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+    }
+
+    &__text {
+        margin-left: 1rem;
+        font-size: 0.8rem;
+        color: #666;
+    }
+
+}

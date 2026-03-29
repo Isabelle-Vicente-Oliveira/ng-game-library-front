@@ -1,0 +1,7 @@
+<div class="rating" [attr.aria-label]="'Avaliação: ' + value() + ' de 10'">
+    @for (star of starsArray(); track $index) {
+    <span class="rating__star" [style.--fill]="getFillAmount($index)">
+        ★
+    </span>
+    }
+</div>

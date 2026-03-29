@@ -1,0 +1,27 @@
+<section class="genre">
+    <div class="genre-content">
+        <div class="genre-content__text">
+            <img class="genre-content__img" src="icons/controller.svg" alt="">
+            <h2 class="genre-content__title">{{mode === 'edit' ?
+                'Alterar um gênero' : 'Adicionar um novo gênero'}}</h2>
+        </div>
+
+        <button class="genre-content__button" mat-icon-button mat-dialog-close (click)="closeModal()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <form class="genre__form" [formGroup]="genreForm" (ngSubmit)="saveForm()">
+
+        <div class="wrapper">
+            <label class="wrapper__label" for="title">Qual é o nome do gênero?</label>
+            <input class="wrapper__input" id="title" type="text" formControlName="name"
+                placeholder="Digite o nome do gênero">
+        </div>
+
+        <div class="genre__actions">
+            <button type="submit" class="genre__button" [disabled]="genreForm.invalid">{{mode === 'edit' ?
+                'Editar' : 'Salvar'}}</button>
+        </div>
+    </form>
+</section>

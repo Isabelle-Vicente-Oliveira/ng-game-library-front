@@ -1,0 +1,20 @@
+<div class="search-box">
+    <div class="search-box__field">
+        <mat-icon class="search-box__icon" fontIcon="search"></mat-icon>
+        <input class="search-box__input" type="search" placeholder="Pesquisa..." (input)="onSearch($event)">
+    </div>
+
+
+
+    @if (authService.isAdmin()) {
+    <button class="search-box__button search-box__button--primary" (click)="openNewGenreModal()">
+        <mat-icon fontIcon="add_circle"></mat-icon>
+        Adicionar novo gênero
+    </button>
+    } @else {
+    <button class="search-box__button search-box__button--primary" (click)="openNewGameModal()">
+        <mat-icon fontIcon="add_circle"></mat-icon>
+        Adicionar novo jogo
+    </button>
+    }
+</div>

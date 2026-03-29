@@ -1,1 +1,54 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/cdk/overlay-prebuilt.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+:root {
+  --neutral-950: #121214;
+  --neutral-900: #18181B;
+  --neutral-800: #2A2634;
+
+  --zinc-500: #71717A;
+  --zinc-300: #D4D4D8;
+  --zinc-200: #e4e4e7;
+
+  --violet-900: #4D179A;
+  --violet-600: #7f22fe;
+  --violet-500: #8E51FF;
+
+  --white-100: #f5f5f5;
+  --white-50: #ffffff;
+
+  --blue-900: #0070D1;
+  --red-900: #be2727;
+  --red-500: #fb2c36;
+  --red-400: #ff6467;
+  --red-50: #fef2f2;
+
+  --lime-50: #f0fdf4;
+  --lime-100: #ecfcca;
+  --lime-200: #d8f999;
+  --lime-500: #7ccf00;
+
+
+  --gradient: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 60%, rgba(99, 59, 188, 1) 94%);
+  font-size: 62.5%;
+}
+
+html,
+body,
+button,
+input {
+  font-family: "Inter", sans-serif;
+  height: 100%;
+}
+
+body {
+  background: var(--neutral-950);
+  min-height: 100dvh;
+}

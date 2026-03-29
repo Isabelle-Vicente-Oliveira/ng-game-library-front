@@ -1,0 +1,13 @@
+<div class="card">
+    <app-platform class="card__platform" [type]="game().platform" />
+
+    <img class="card__image" [src]="game().coverUrl" alt="{{game().title}}">
+    <div class="card__body">
+        <h1 class="card__title">{{game().title}}</h1>
+        <p class="card__description">{{game().review}}</p>
+    </div>
+    <div class="card__footer">
+        <p class="card__price">{{ game().price | currency: 'BRL' }}</p>
+        <app-rating [value]="game().rating"></app-rating>
+    </div>
+</div>

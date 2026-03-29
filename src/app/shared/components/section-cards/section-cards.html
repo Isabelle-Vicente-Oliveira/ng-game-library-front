@@ -1,0 +1,19 @@
+<section class="section-cards" [class.section-cards--empty]="isEmpty()">
+
+    @if (!isEmpty()) {
+    <div class="section-cards__grid">
+        @for (game of games(); track game.id) {
+        <app-card [game]="game" (click)="openEditGameModal(game)"></app-card>
+        }
+
+    </div>
+    } @else {
+    <div class="section-cards__empty">
+        <p class="section-cards__message">
+            Nenhum jogo encontrado.
+        </p>
+
+    </div>
+    }
+
+</section>

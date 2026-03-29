@@ -1,0 +1,93 @@
+<section class="game">
+    <div class="game-content">
+        <div class="game-content__text">
+            <img class="game-content__img" src="icons/controller.svg" alt="">
+            <h2 class="game-content__title">{{mode === 'edit' ?
+                'Alterar um jogo' : 'Adicionar um novo jogo'}}</h2>
+        </div>
+
+        <button class="game-content__button" mat-icon-button mat-dialog-close (click)="closeModal()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <form class="game__form" [formGroup]="gameForm" (ngSubmit)="saveForm()">
+
+        <div class="wrapper">
+            <label class="wrapper__label" for="title">Qual é o game?</label>
+            <input class="wrapper__input" id="title" type="text" formControlName="title"
+                placeholder="Digite o nome do jogo">
+        </div>
+
+        <div class="group-wrapper">
+            <div class="wrapper">
+                <label class="wrapper__label" for="price">Preço</label>
+                <input class="wrapper__input" id="price" type="text" formControlName="price" pattern="^\d+(\.\d{2})?$"
+                    placeholder="Digite o preço do jogo">
+            </div>
+
+            <div class="wrapper">
+                <label class="wrapper__label" for="developer">Desenvolvedora</label>
+                <input class="wrapper__input" id="developer" type="text" formControlName="developer"
+                    placeholder="Digite o nome da empresa do jogo">
+            </div>
+        </div>
+
+        <div class="wrapper">
+            <label class="wrapper__label">Progresso</label>
+            <select class="wrapper__select" formControlName="status">
+                @for (status of statusOptions; track status) {
+                <option [value]="status">{{ status }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="wrapper">
+            <label class="wrapper__label" for="coverUrl">Url</label>
+            <input class="wrapper__input" id="coverUrl" type="text" formControlName="coverUrl"
+                placeholder="Copie o link da imagem do jogo">
+        </div>
+
+
+        <div class="wrapper">
+            <label class="wrapper__label">Qual a plataforma?</label>
+            <select class="wrapper__select" formControlName="platform">
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="PC">Computador</option>
+                <option value="Switch">Switch</option>
+            </select>
+        </div>
+
+
+        <div class="wrapper">
+            <label class="wrapper__label">Gêneros</label>
+            <select class="wrapper__select" formControlName="genres" multiple>
+                @for (genre of genresList; track genre.id) {
+                <option [value]="genre.name">{{ genre.name }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="wrapper">
+            <label class="wrapper__label">Avaliação do jogo</label>
+            <div class="rating-group">
+                @for (num of ratingOptions; track num) {
+                <label>
+                    <input type="radio" [value]="num" formControlName="rating"> {{ num }}
+                </label>
+                }
+            </div>
+        </div>
+
+        <div class="wrapper">
+            <label class="wrapper__label">Review</label>
+            <textarea class="wrapper__input" formControlName="review"></textarea>
+        </div>
+
+        <div class="game__actions">
+            <button type="submit" class="game__button" [disabled]="gameForm.invalid">{{mode === 'edit' ?
+                'Editar' : 'Salvar'}}</button>
+        </div>
+    </form>
+</section>

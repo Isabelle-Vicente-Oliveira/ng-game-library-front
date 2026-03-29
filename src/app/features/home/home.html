@@ -1,0 +1,26 @@
+<div class="home">
+    <div class="home__nav">
+        @if (authService.isAdmin()) {
+        <p class="home__user">
+            <mat-icon>admin_panel_settings</mat-icon> ADM
+        </p>
+        }
+        <button class="home__button" (click)="logout()">
+            <mat-icon fontIcon="logout"></mat-icon>
+            Sair
+        </button>
+    </div>
+    <header class="home__header">
+        <img class="home__img" src="imgs/logo.svg" alt="logo">
+        <app-section-search class="home__search" />
+    </header>
+
+
+    <main class="home__main">
+        @if (authService.isAdmin()) {
+        <app-dashboard />
+        } @else {
+        <app-section-cards />
+        }
+    </main>
+</div>

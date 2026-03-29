@@ -1,0 +1,1 @@
+export type PlatformType = 'xbox' | 'playstation' | 'pc' | 'nintendo';

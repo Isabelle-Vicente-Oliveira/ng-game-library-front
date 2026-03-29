@@ -1,0 +1,113 @@
+.login {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url(/imgs/bg-auth.svg);
+    background-position: top center;
+    background-repeat: no-repeat;
+    min-height: 100%;
+    height: auto;
+
+
+    &__img {
+        height: 16rem;
+    }
+
+    &__form {
+        display: flex;
+        background: var(--neutral-950);
+        flex-direction: column;
+        border-radius: 0.8rem;
+        max-width: 55rem;
+        gap: 1.6rem;
+        height: max-content;
+        padding: 3rem;
+        justify-content: space-between;
+        box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+    }
+
+    &__title {
+        font-size: 2rem;
+        color: var(--white-50);
+        font-weight: 600;
+    }
+
+    &__description {
+        font-size: 1.2rem;
+        color: var(--zinc-300);
+        font-weight: 300;
+
+    }
+
+    &__button {
+        display: flex;
+        border: none;
+        gap: 0.8rem;
+        padding: 1.6rem;
+        border-radius: 0.8rem;
+        justify-content: center;
+        align-items: center;
+
+        background-color: var(--violet-500);
+        color: white;
+
+        &:hover {
+            background-color: var(--violet-600);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+        }
+
+    }
+
+    &__link {
+        display: flex;
+        padding: 1rem 3rem;
+        background-color: var(--neutral-900);
+        border-radius: 0.8rem;
+        border-left: 0.3rem solid var(--violet-500);
+        flex-direction: column;
+        gap: 0.3rem
+    }
+
+    &__text {
+        font-size: 1rem;
+        color: var(--zinc-500);
+        font-weight: 300;
+    }
+
+    &__anchor {
+        color: var(--violet-500);
+        font-weight: 500;
+
+
+    }
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    &__label {
+        font-size: 1.4rem;
+        color: var(--white-50);
+        font-weight: 400;
+    }
+
+    &__input {
+        font-size: 1.2rem;
+        color: var(--zinc-500);
+        background-color: var(--neutral-950);
+        border: 0.1rem solid var(--zinc-500);
+        border-radius: 0.8rem;
+        padding: 1.8rem;
+    }
+
+    &__warning {
+        font-size: 1.2rem;
+        color: var(--red-400);
+    }
+}
